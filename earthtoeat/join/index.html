@@ -469,13 +469,13 @@ function refresh() {
   const path = 'join/1/' + id;
   const chrome = /Android/.test(navigator.userAgent) && /Chrome\//.test(navigator.userAgent);
   open.href = chrome
-    ? 'intent://' + path + '#Intent;scheme=earthtoeat;package=local.pavel.earthtoeat.cooptest;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end'
+    ? 'intent://' + path + '#Intent;scheme=earthtoeat;package=com.breckneck.earthtoeat;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end'
     : 'earthtoeat://' + path;
 }
 copy.onclick = async () => {
   if (!invitation()) return;
   const original = location.href;
-  const url = 'https://earthtoeat.web.app/' + location.hash;
+  const url = 'https://pavkabrika.github.io/earthtoeat/join/' + location.hash;
   let copied = false;
   try {
     await navigator.clipboard.writeText(url);
