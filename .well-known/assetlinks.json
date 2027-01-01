@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "local.pavel.earthtoeat.cooptest",
+      "sha256_cert_fingerprints": [
+        "E1:4B:9B:12:E0:A9:85:50:02:FE:45:0A:7E:C3:FF:F1:87:79:42:68:69:1E:9F:C1:31:BF:11:D1:F9:E1:25:55"
+      ]
+    }
+  }
+]
