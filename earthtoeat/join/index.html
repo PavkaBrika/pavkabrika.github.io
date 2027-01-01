@@ -2,128 +2,253 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#56bfea">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<link rel="icon" type="image/png" href="art/icon.png">
+<link rel="apple-touch-icon" href="art/icon.png">
 <title>Earth to Eat</title>
 <style>
-*{box-sizing:border-box}
-[hidden],#invite[hidden]+#download p{display:none!important}
-body{margin:0;min-height:100vh;min-height:100svh;color:#282535;background:radial-gradient(ellipse at top,#ffefce,transparent 65%),#fff9f0;font:1rem/1.45 system-ui,sans-serif}
-header{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;justify-content:space-between;max-width:48rem;margin:auto;padding:.7rem 1.2rem}
-strong{font-size:1.25rem;letter-spacing:-.045em;white-space:nowrap}
-strong:before{content:"";display:inline-block;width:.72em;height:.72em;border-radius:50%;background:#ef423c;margin-right:.4em}
-select,button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
-button{border:0;background:transparent}
-button:focus-visible,a:focus-visible,#picker:focus-within{outline:3px solid #0c5797;outline-offset:4px}
-#picker{display:flex;align-items:center;gap:.32rem;position:relative;font-size:.94rem;font-weight:650;min-height:44px;border-radius:.85rem}
-#picker svg,.action svg,#store svg{width:1.2rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#picker svg:first-child{stroke-width:1.65}
-#picker select{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:1rem}
-main{max-width:26.5rem;margin:auto;padding:clamp(.1rem,4vh,2rem) 1.25rem 1.25rem;text-align:center;overflow-wrap:anywhere}
-.art{display:block;width:100%;height:clamp(6rem,25vh,14rem);margin:0 auto 1rem}
-h1{font-size:clamp(1.75rem,7.5vw,2.25rem);line-height:1.15;letter-spacing:-.04em;margin:0 0 1.35rem;text-wrap:balance}
-p{margin:.7rem auto 0;text-wrap:pretty}
-.action{display:flex;justify-content:center;align-items:center;gap:.6rem;width:100%;min-height:3.35rem;padding:.75rem;border-radius:1rem;font-weight:700;text-decoration:none}
-#open{background:#00695d;color:white;box-shadow:0 4px #034b45;font-size:1.125rem;margin-bottom:1rem}
-#open:active{transform:translateY(3px);box-shadow:0 1px #034b45}
-#copy{color:#005b51;border:1.5px solid #9cb5a7;background:#ffffff75}
-#copy:active,#copy.done{background:#dcefe8}
-.help{font-size:.94rem;color:#535063}
-#download{margin-top:1.35rem;padding-top:.8rem;border-top:1px solid #e6d7c1}
-#store{display:inline-flex;gap:.35rem;align-items:center;justify-content:center;min-height:44px;font-weight:700;text-underline-offset:.2em}
-#store svg{width:1rem}
-#download p{margin:0}
-@media(max-width:360px){header{padding-inline:.85rem}strong{font-size:1.08rem}#picker{font-size:.875rem}}
-@media(max-height:650px){header{padding-block:.2rem}main{padding-top:0}.art{height:19vh;margin-bottom:.6rem}h1{margin-bottom:1rem}#download{margin-top:1rem;padding-top:.45rem}}
-@media(max-height:460px) and (orientation:landscape){.art{display:none}main{max-width:36rem}h1{font-size:1.55rem}#actions{display:flex;gap:.8rem}#open{margin-bottom:4px}#download{margin-top:.6rem;padding-top:.2rem}}
+/* MenuCanvas palette and MenuTitle artwork from the game. */
+:root {
+  --ink:#21344d; --cream:#fff1cc; --paper:#fff8e4; --mint:#5ad6be; --honey:#ffb44a;
+  --rim:2.5px; --round:17px;
+  color:var(--ink); font:100%/1.36 Roboto, "Helvetica Neue", Arial, sans-serif;
+  background:#278ab5; -webkit-text-size-adjust:100%;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,p {margin:0}
+body {
+  min-height:100vh; min-height:100svh;
+  background:url('art/sky.png') center center / 100% 100% no-repeat;
+  display:flex; flex-direction:column; align-items:center; padding:clamp(14px,2vw,32px);
+  padding-top:max(clamp(14px,2vw,32px),env(safe-area-inset-top));
+  padding-bottom:max(12px,env(safe-area-inset-bottom));
+  padding-left:max(clamp(14px,2vw,32px),env(safe-area-inset-left));
+  padding-right:max(clamp(14px,2vw,32px),env(safe-area-inset-right));
+}
+img {display:block; user-select:none; -webkit-user-drag:none}
+a,button,select {color:inherit; font:inherit; cursor:pointer; touch-action:manipulation; text-decoration:none}
+:focus-visible,#picker:focus-within {outline:4px solid #ed4953; outline-offset:4px}
+header {width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px}
+#brand,#picker,.action,.panel,dialog {
+  background:var(--paper); border:var(--rim) solid var(--ink); border-radius:var(--round);
+  box-shadow:0 3px var(--ink);
+}
+#brand,#picker {display:flex; align-items:center; line-height:1.12; font-weight:800}
+#brand {padding:4px 16px 4px 4px; gap:10px; font-size:1.08rem}
+#brand img {width:54px; height:54px; border-radius:12px}
+#brand small {display:block; color:#48586c; font-size:.86rem; margin-top:4px}
+#picker {
+  position:relative; gap:9px; background:var(--ink); color:var(--cream);
+  padding:7px 16px 7px 9px; font-size:1.05rem; box-shadow:0 3px #11263e;
+}
+#picker img {width:34px; height:34px}
+#picker::after {content:''; border:5px solid transparent; border-top:6px solid; margin-top:6px}
+#language {position:absolute; inset:0; width:100%; height:100%; opacity:0}
+main {
+  width:min(100%,1360px); margin:auto; display:grid; align-items:center;
+  grid-template-columns:1fr 1fr; grid-template-areas:"logo island" "actions island" "download island";
+  padding-block:clamp(16px,2.4vh,32px); text-align:center;
+}
+#logo {grid-area:logo; align-self:end; width:min(85%,490px,53vh); justify-self:center; margin-bottom:clamp(16px,3vh,32px)}
+#logo img {width:100%; height:auto}
+#island {
+  grid-area:island; justify-self:center; width:min(100%,660px,73vh);
+  position:relative; isolation:isolate; pointer-events:none;
+}
+#island:before {content:''; position:absolute; inset:-8% -3%; z-index:-1; background:center / contain no-repeat url('art/halo.png')}
+#island img {width:100%; height:auto}
+@media (prefers-reduced-motion:no-preference) {
+  #island img {animation:float 3.6s ease-in-out infinite}
+  @keyframes float {0%,100% {transform:translateY(3px)} 50% {transform:translateY(-3px)}}
+}
+#actions,#download {width:min(86%,454px); justify-self:center}
+#actions {grid-area:actions}
+.action {
+  display:grid; position:relative; align-items:center; justify-items:center;
+  padding:10px 46px; width:100%; min-height:66px; line-height:1.15; text-align:center;
+  background-color:var(--mint); box-shadow:inset 0 3px #ffffff70,inset 0 -4px #21344d48,0 3px var(--ink);
+  font-size:clamp(1.18rem,2.1vw,1.58rem); font-weight:800; letter-spacing:-.025em;
+  overflow-wrap:anywhere; text-wrap:balance;
+}
+.action img {position:absolute; left:12px; width:34px; height:34px; object-fit:contain}
+#open {min-height:76px; font-size:clamp(1.42rem,2.35vw,1.85rem)}
+#open img {width:40px; height:40px}
+#copy {background-color:var(--honey); margin-top:15px}
+#copy.done {background-color:var(--cream)}
+#copy.done img {content:url('art/tick.png')}
+@media (hover:hover) {.action:hover,#picker:hover {filter:brightness(1.06)}}
+.action:active,#picker:active {transform:translateY(3px); box-shadow:inset 0 3px #21344d38}
+.help {font-size:1rem; font-weight:600; text-wrap:balance; margin:16px auto 0}
+.help,.note {width:100%; max-width:44ch}
+.panel {padding:18px; text-wrap:balance}
+h2 {font-size:1.55rem; line-height:1.15}
+.panel h2 {color:#9c2c3f; margin-bottom:8px}
+#download {grid-area:download; align-self:start}
+#store {display:inline-flex; max-width:100%; padding:16px; border-radius:12px; vertical-align:top; margin-top:6px}
+#badge {display:block; height:58px; width:auto; max-width:100%}
+.note {font-size:.92rem; font-weight:600; margin:0 auto; text-wrap:balance}
+.note {
+  padding:7px 12px; background:#21344def; color:var(--paper); border-radius:12px;
+}
+footer {text-align:center; font-size:.76rem; color:white; text-shadow:0 1px 3px #143450,0 0 4px #143450; font-weight:500}
+dialog {padding:24px; max-width:min(94vw,480px); color:var(--ink); text-align:center; text-wrap:pretty}
+dialog::backdrop {background:#13263c88}
+dialog p {margin:18px auto; font-size:1.08rem; font-weight:600}
+dialog .action {margin-top:20px; min-height:54px; background:var(--honey); font-size:1.26rem}
+@media (max-width:1020px) {
+  :root {--rim:2px; --round:14px}
+  #brand img {width:44px; height:44px; border-radius:9px}
+  #picker img {width:28px; height:28px}
+  #actions,#download {width:min(95%,404px)}
+  #badge {height:52px}
+}
+@media (max-aspect-ratio:1/1), (max-width:559px) {
+  body {background-size:auto 100%; background-position:49% center}
+  main {width:min(100%,540px); grid-template-columns:1fr; grid-template-areas:"logo" "island" "actions" "download"; padding:12px 0 8px}
+  #logo {width:min(76%,350px,36svh); margin-bottom:0}
+  #island {width:min(90%,400px,43svh); margin:2px 0 16px}
+  body:has(#invite:not([hidden])) #island {width:min(80%,345px,29svh)}
+  #brand {padding-right:10px; font-size:.96rem; gap:7px}
+  #brand small {font-size:.76rem; margin-top:2px}
+  #picker {font-size:.92rem; padding:6px 10px 6px 7px; gap:6px}
+  #actions,#download {width:min(96%,400px)}
+  .action {font-size:1.18rem; min-height:58px; padding:10px 40px}
+  #open {min-height:64px; font-size:1.38rem}
+  .action img,#open img {width:30px; height:30px; left:9px}
+  #copy {margin-top:12px}
+  .help {font-size:.95rem; margin-top:13px}
+  .note {font-size:.87rem}
+  #store {margin-top:0}
+  footer {font-size:.7rem}
+}
+@media (max-width:380px) {
+  body {padding-inline:10px}
+  #brand img {width:36px; height:36px}
+  #brand {font-size:.875rem; padding-right:7px; gap:4px}
+  #picker {font-size:.83rem; gap:4px}
+  .note,.help {font-size:.85rem}
+  #badge {height:46px}
+  #picker img {width:24px; height:24px}
+  .action {font-size:1.08rem}
+}
+@media (max-height:550px) and (min-width:560px) and (orientation:landscape) {
+  body {padding-block:7px; padding-inline:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
+  #brand {font-size:.88rem; padding:3px 10px 3px 3px}
+  #brand small {font-size:.72rem; margin-top:1px}
+  #brand img,#picker img {width:32px; height:32px}
+  #picker {font-size:.91rem; padding-block:4px}
+  main {padding:6px 0; grid-template-areas:"logo island" "actions island" "actions download"; grid-template-rows:auto auto auto}
+  #island {width:min(85%,47svh); margin:0}
+  #logo {width:min(80%,53svh); margin-bottom:12px}
+  .action,#open {min-height:46px; padding:6px 36px; font-size:1.1rem}
+  .action img,#open img {width:26px; height:26px; left:8px}
+  #copy {margin-top:10px}
+  .note,.help {margin:0 auto; font-size:.82rem; line-height:1.2}
+  .help {margin-top:11px}
+  .note {padding:5px 9px}
+  #download {align-self:center}
+  #store {padding:10px; margin-top:0}
+  #badge {height:40px}
+  footer {font-size:.65rem}
+}
+@media (max-width:559px) and (max-height:760px) {
+  body {padding-block:max(9px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-bottom))}
+  main {padding:8px 0}
+  #logo {width:min(74%,31svh)}
+  #island {width:min(85%,38svh); margin:0 0 10px}
+  body:has(#invite:not([hidden])) #island {width:26svh}
+  .action,#open {min-height:52px; padding:7px 35px}
+  .action img,#open img {width:26px; height:26px; left:7px}
+  #copy {margin-top:10px}
+  #store {padding:12px}
+  #badge {height:44px}
+  .help,.note {font-size:.84rem; line-height:1.22}
+  .help {margin-top:11px}
+}
+@media (max-width:559px) and (max-height:630px) {
+  main {padding:5px 0}
+  #logo {width:28svh}
+  body:has(#invite:not([hidden])) #island {width:21svh}
+  #copy {font-size:1rem}
+  #store {padding:10px}
+  #badge {height:40px}
+}
+@media (min-width:560px) and (max-height:340px) {
+  main {padding:2px 0}
+  #island {width:40svh}
+  #logo {width:47svh}
+  #copy {font-size:.95rem}
+  #badge {height:36px}
+}
 </style>
 </head>
 <body>
 <header>
-  <strong>Earth to Eat</strong>
+  <div id="brand">
+    <img src="art/icon.png" width="54" height="54" alt="">
+    <div>Earth to Eat<small data-label="players"></small></div>
+  </div>
   <label id="picker" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12H22"/></svg>
+    <img src="art/globe.png" width="34" height="34" alt="">
     <span id="selected" aria-hidden="true"></span>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>
     <select id="language" autocomplete="off" aria-label="Language"></select>
   </label>
 </header>
 <main>
-  <svg class="art" viewBox="0 0 276 192" aria-hidden="true">
-    <defs>
-      <radialGradient id="sea" cx=".31" cy=".24" r=".84">
-        <stop stop-color="#71d7ff"/><stop offset="1" stop-color="#1762cb"/>
-      </radialGradient>
-      <linearGradient id="land" x2=".2" y2="1">
-        <stop stop-color="#b4e848"/><stop offset="1" stop-color="#22a649"/>
-      </linearGradient>
-      <clipPath id="earth">
-        <path d="M100 43.22Q96 62 125 61.5Q116 79 143 83C136 98 162 111 182.97 110A70 70 0 1 1 100 43.22Z"/>
-      </clipPath>
-      <clipPath id="cake">
-        <path d="M93 36Q85 67 115 70Q110 90 134 93Q143 127 193 120V36Z"/>
-      </clipPath>
-    </defs>
-    <ellipse cx="113" cy="183" rx="57" ry="6" fill="#e5c295" opacity=".45"/>
-    <g clip-path="url(#earth)">
-      <circle cx="113" cy="112" r="70" fill="url(#sea)"/>
-      <path fill="url(#land)" d="M36 108Q59 99 73 89T88 69Q95 64 84 58L77 55L41 76ZM57 124Q52 113 63 107Q69 105 79 112T91 111Q112 99 108 122L104 138Q99 145 100 167Q88 162 85 153T70 140Q60 136 57 124ZM96 79Q99 73 113 72T122 83L116 90Q109 96 105 92Q93 97 96 79ZM137 138Q143 126 153 130L166 122Q182 119 176 140L168 150L148 157Q131 164 135 151L132 145ZM119 111Q129 101 130 111L125 116Q114 120 119 111"/>
-      <g clip-path="url(#cake)">
-        <path d="M90 36H190V130H90Z" fill="#f6aa54"/>
-        <path d="M89 46L185 87V100L89 61ZM122 90L185 102V120L122 111Z" fill="#e43639"/>
-        <path d="M89 43L185 83V89L89 50ZM122 88L185 101V109L122 96ZM142 110L185 114V119L142 116Z" fill="#fff4d7"/>
-      </g>
-      <path d="M58 93Q66 70 89 60" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" opacity=".45"/>
-    </g>
-    <g transform="translate(0 -5) rotate(-11 199 39)">
-      <path d="M177 27H206V52H177M195 39H228" fill="none" stroke="#9facb3" stroke-width="6" stroke-linejoin="round"/>
-      <rect x="217" y="32" width="53" height="14" rx="7" fill="#22bca0"/>
-      <path d="M222 35H260" stroke="#9df5c8" stroke-width="3" stroke-linecap="round"/>
-      <path d="M142 23H193V48Q193 63 168 63T142 48Z" fill="#e13041"/>
-      <path d="M142 35Q167 51 193 35V46Q167 62 142 46Z" fill="#fff1d8"/>
-      <path d="M142 19H193V35Q167 52 142 35Z" fill="#ed933c"/>
-      <ellipse cx="167.5" cy="21" rx="26" ry="13" fill="#41b9ff"/>
-      <path d="M148 19Q160 4 175 13Q185 18 177 22L162 19Q148 25 148 19" fill="#aee547"/>
-    </g>
-    <path fill="#ff9b1f" d="M29 46L32 59 42 62 32 65 29 77 26 65 15 62 26 59ZM213 110L216 121 226 124 216 127 213 138 210 127 200 124 210 121Z"/>
-    <circle cx="62" cy="31" r="5" fill="#f64c46"/><circle cx="212" cy="79" r="4" fill="#f64c46"/>
-  </svg>
-  <noscript>Enable JavaScript to open this invitation.</noscript>
-  <section id="home" hidden><h1 data-label="title"></h1></section>
-  <section id="invalid" hidden>
-    <h1 data-label="invalid"></h1>
-    <p data-label="retry"></p>
-  </section>
-  <section id="invite" hidden>
-    <h1 data-label="title"></h1>
-    <div id="actions">
+  <h1 id="logo"><img src="art/logo.png" alt="Earth to Eat" width="768" height="320"></h1>
+  <div id="island" aria-hidden="true">
+    <img src="art/earth.png" width="768" height="768" alt="">
+  </div>
+  <div id="actions">
+    <noscript>Enable JavaScript to open this invitation.</noscript>
+    <section id="home" hidden>
+      <button id="guide" class="action" type="button" aria-haspopup="dialog">
+        <img src="art/party.png" alt=""><span data-label="guide"></span>
+      </button>
+    </section>
+    <section id="invalid" class="panel" hidden>
+      <h2 data-label="invalid"></h2>
+      <p data-label="retry"></p>
+    </section>
+    <section id="invite" hidden>
       <a id="open" class="action" rel="noreferrer">
-        <span data-label="open"></span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg>
+        <img src="art/play.png" alt=""><span data-label="open"></span>
       </a>
       <button id="copy" class="action" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 15Q3 15 3 13V6Q3 3 6 3H13Q15 3 15 4"/></svg>
-        <span aria-live="polite" data-label="copy"></span>
+        <img src="art/party.png" alt=""><span aria-live="polite" data-label="copy"></span>
       </button>
-    </div>
-    <p class="help" role="status" data-label="help"></p>
-  </section>
+      <p class="help" role="status" data-label="help"></p>
+    </section>
+  </div>
   <section id="download">
     <a id="store" href="https://play.google.com/store/apps/details?id=com.breckneck.earthtoeat" rel="noreferrer noopener" target="_blank">
-      <span data-label="store">Google Play</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H4V20H19V15M10 14L20 4M13 4H20V11"/></svg>
+      <img id="badge" alt="Get it on Google Play">
+      <noscript>Google Play</noscript>
     </a>
-    <p class="help" data-label="after"></p>
+    <p class="note" data-label="after" hidden></p>
   </section>
 </main>
+<footer data-label="legal"></footer>
+<dialog id="instructions" aria-labelledby="guide-title">
+  <h2 id="guide-title" data-label="guide"></h2>
+  <p data-label="create"></p>
+  <p data-label="join"></p>
+  <form method="dialog"><button class="action" data-label="back"></button></form>
+</dialog>
 <script>
 // Match the game’s language choices, including Brazilian Portuguese and Simplified Chinese.
 const words = {
   en: {
     name: 'English', language: 'Language', title: 'Ready to play together?',
+    players: '2–4 players', guide: 'How to play together', back: 'Back',
+    create: 'Go to Co-op → Internet → Create room. Pick a chef and share the link with your friends.',
+    join: 'Got an invitation? Open the link and choose an available chef. Everyone needs a version with online co-op.',
+    legal: 'Google Play and the Google Play logo are trademarks of Google LLC.',
     open: 'Open game', copy: 'Copy invitation', copied: 'Invitation copied',
     failed: 'Copy the link from the address bar.',
     help: 'Game didn’t open? Copy the link and paste it in Co-op → Internet.',
@@ -133,6 +258,10 @@ const words = {
   },
   es: {
     name: 'Español', language: 'Idioma', title: '¿Jugamos juntos?',
+    players: '2–4 jugadores', guide: '¿Cómo jugamos juntos?', back: 'Volver',
+    create: 'Ve a En equipo → Internet → Crear sala. Elige un chef y comparte el enlace con tus amigos.',
+    join: '¿Te han invitado? Abre el enlace y elige un chef disponible. Todos necesitáis una versión con modo cooperativo en línea.',
+    legal: 'Google Play y el logotipo de Google Play son marcas de Google LLC.',
     open: 'Abrir el juego', copy: 'Copiar invitación', copied: 'Invitación copiada',
     failed: 'Copia el enlace de la barra de direcciones.',
     help: '¿No se abrió el juego? Copia el enlace y pégalo en «En equipo» → «Internet».',
@@ -142,6 +271,10 @@ const words = {
   },
   'pt-BR': {
     name: 'Português', language: 'Idioma', title: 'Vamos jogar juntos?',
+    players: '2–4 jogadores', guide: 'Como jogar juntos?', back: 'Voltar',
+    create: 'Vá em Em equipe → Internet → Criar sala. Escolha um chef e compartilhe o link com seus amigos.',
+    join: 'Recebeu um convite? Abra o link e escolha um chef disponível. Todos precisam de uma versão com modo cooperativo online.',
+    legal: 'Google Play e o logotipo do Google Play são marcas registradas da Google LLC.',
     open: 'Abrir o jogo', copy: 'Copiar convite', copied: 'Convite copiado',
     failed: 'Copie o link da barra de endereço.',
     help: 'O jogo não abriu? Copie o link e cole em «Em equipe» → «Internet».',
@@ -151,6 +284,10 @@ const words = {
   },
   fr: {
     name: 'Français', language: 'Langue', title: 'On joue ensemble ?',
+    players: '2 à 4 joueurs', guide: 'Comment jouer ensemble ?', back: 'Retour',
+    create: 'Va dans En équipe → Internet → Créer un salon. Choisis un chef et partage le lien avec tes amis.',
+    join: 'Tu as reçu une invitation ? Ouvre le lien et choisis un chef disponible. Il vous faut à tous une version avec un mode coopératif en ligne.',
+    legal: 'Google Play et le logo Google Play sont des marques de Google LLC.',
     open: 'Ouvrir le jeu', copy: 'Copier l’invitation', copied: 'Invitation copiée',
     failed: 'Copie le lien dans la barre d’adresse.',
     help: 'Le jeu ne s’ouvre pas ? Copie le lien et colle-le dans « En équipe » → « Internet ».',
@@ -160,6 +297,10 @@ const words = {
   },
   de: {
     name: 'Deutsch', language: 'Sprache', title: 'Spielst du mit?',
+    players: '2–4 Spieler', guide: 'Wie spielen wir zusammen?', back: 'Zurück',
+    create: 'Gehe zu Koop → Internet → Raum erstellen. Wähle einen Koch und teile den Link mit deinen Freunden.',
+    join: 'Du hast eine Einladung? Öffne den Link und wähle einen freien Koch. Alle brauchen eine Version mit Online-Koop.',
+    legal: 'Google Play und das Google Play-Logo sind Marken von Google LLC.',
     open: 'Spiel öffnen', copy: 'Einladung kopieren', copied: 'Einladung kopiert',
     failed: 'Kopiere den Link aus der Adressleiste.',
     help: 'Das Spiel öffnet sich nicht? Kopiere den Link und füge ihn unter Koop → Internet ein.',
@@ -169,6 +310,10 @@ const words = {
   },
   it: {
     name: 'Italiano', language: 'Lingua', title: 'Giochiamo insieme?',
+    players: '2–4 giocatori', guide: 'Come si gioca insieme?', back: 'Indietro',
+    create: 'Vai su In squadra → Internet → Crea stanza. Scegli un cuoco e condividi il link con gli amici.',
+    join: 'Hai ricevuto un invito? Apri il link e scegli un cuoco disponibile. A tutti serve una versione con modalità cooperativa online.',
+    legal: 'Google Play e il logo di Google Play sono marchi di Google LLC.',
     open: 'Apri il gioco', copy: 'Copia invito', copied: 'Invito copiato',
     failed: 'Copia il link dalla barra degli indirizzi.',
     help: 'Il gioco non si apre? Copia il link e incollalo in «In squadra» → «Internet».',
@@ -178,6 +323,10 @@ const words = {
   },
   pl: {
     name: 'Polski', language: 'Język', title: 'Zagramy razem?',
+    players: '2–4 graczy', guide: 'Jak grać razem?', back: 'Wróć',
+    create: 'Wybierz Razem → Internet → Utwórz pokój. Wybierz cukiernika i wyślij link znajomym.',
+    join: 'Masz zaproszenie? Otwórz link i wybierz wolnego cukiernika. Każdy gracz potrzebuje wersji z trybem współpracy online.',
+    legal: 'Google Play i logo Google Play są znakami towarowymi Google LLC.',
     open: 'Otwórz grę', copy: 'Skopiuj zaproszenie', copied: 'Skopiowano zaproszenie',
     failed: 'Skopiuj link z paska adresu.',
     help: 'Gra się nie otwiera? Skopiuj link i wklej go w menu Razem → Internet.',
@@ -187,15 +336,23 @@ const words = {
   },
   ru: {
     name: 'Русский', language: 'Язык', title: 'Сыграем вместе?',
+    players: '2–4 игрока', guide: 'Как играть вместе?', back: 'Назад',
+    create: 'Открой «Вместе» → «Интернет» → «Создать комнату». Выбери кондитера и отправь ссылку друзьям.',
+    join: 'Тебя пригласили? Открой ссылку от друга и выбери свободного кондитера. Всем нужна версия с игрой по интернету.',
+    legal: 'Google Play и логотип Google Play — товарные знаки Google LLC.',
     open: 'Открыть игру', copy: 'Скопировать приглашение', copied: 'Приглашение скопировано',
     failed: 'Скопируй ссылку из адресной строки.',
-    help: 'Игра не открылась? Скопируй ссылку и вставь её в разделе «Вместе» → «Интернет».',
+    help: 'Игра не открылась? Вставь ссылку в меню «Вместе» → «Интернет».',
     store: 'Скачать в Google Play',
-    after: 'Нужна версия с игрой по интернету. После установки снова открой приглашение.',
+    after: 'Установи версию с игрой по интернету и снова открой приглашение.',
     invalid: 'Ссылка неполная или неверная', retry: 'Попроси создателя комнаты отправить приглашение ещё раз.'
   },
   ja: {
     name: '日本語', language: '言語', title: '一緒に遊ぼう！',
+    players: '2〜4人', guide: '一緒に遊ぶには？', back: '戻る',
+    create: '「協力」→「インターネット」→「部屋を作る」を選びます。シェフを選んで友だちにリンクを送りましょう。',
+    join: '招待されたら、リンクを開いて空いているシェフを選びましょう。全員にオンライン協力プレイ対応版が必要です。',
+    legal: 'Google Play および Google Play ロゴは Google LLC の商標です。',
     open: 'ゲームを開く', copy: '招待をコピー', copied: '招待をコピーしました',
     failed: 'アドレスバーからリンクをコピーしてください。',
     help: '起動しない場合はリンクをコピーして「協力」→「インターネット」で貼り付けてください。',
@@ -205,6 +362,10 @@ const words = {
   },
   ko: {
     name: '한국어', language: '언어', title: '같이 플레이할까요?',
+    players: '2~4명', guide: '함께 플레이하는 방법', back: '뒤로',
+    create: '협동 → 인터넷 → 방 만들기로 이동하세요. 셰프를 고르고 친구들에게 링크를 보내세요.',
+    join: '초대를 받았나요? 링크를 열고 아직 선택되지 않은 셰프를 고르세요. 모두 온라인 협동 플레이를 지원하는 버전이 필요해요.',
+    legal: 'Google Play 및 Google Play 로고는 Google LLC의 상표입니다.',
     open: '게임 열기', copy: '초대 복사', copied: '초대를 복사했어요',
     failed: '주소 표시줄에서 링크를 복사하세요.',
     help: '게임이 열리지 않나요? 링크를 복사한 뒤 협동 → 인터넷에서 붙여넣으세요.',
@@ -214,6 +375,10 @@ const words = {
   },
   'zh-Hans': {
     name: '简体中文', language: '语言', title: '一起玩吧！',
+    players: '2–4 人', guide: '如何一起玩？', back: '返回',
+    create: '选择“合作”→“互联网”→“创建房间”。选好甜点师后，把链接发给好友。',
+    join: '收到邀请了吗？打开链接，选择一位尚未被选中的甜点师。所有玩家都需要支持在线合作的版本。',
+    legal: 'Google Play 和 Google Play 徽标是 Google LLC 的商标。',
     open: '打开游戏', copy: '复制邀请', copied: '已复制邀请',
     failed: '请从地址栏复制链接。',
     help: '无法打开游戏？请复制链接，然后在游戏的“合作”→“互联网”中粘贴。',
@@ -264,10 +429,13 @@ function localize(code) {
   document.title = 'Earth to Eat · ' + t.title;
   language.setAttribute('aria-label', t.language);
   byId('selected').textContent = t.name;
+  byId('badge').alt = t.store;
+  byId('badge').src = 'play/' + code + '.svg';
   for (const el of labels) el.textContent = t[el.dataset.label];
   clearFeedback();
 }
 localize(preferredLanguage());
+byId('guide').onclick = () => byId('instructions').showModal();
 byId('picker').hidden = false;
 language.onchange = () => {
   manual = true;
@@ -288,7 +456,9 @@ function invitation() {
 function refresh() {
   const id = invitation();
   byId('invite').hidden = !id;
-  const home = location.href === location.origin + '/';
+  const home = !location.hash && !location.search;
+  document.querySelector('.note').hidden = !id;
+  if (byId('instructions').open) byId('instructions').close();
   byId('home').hidden = !home;
   byId('invalid').hidden = !!id || home;
   clearFeedback();
