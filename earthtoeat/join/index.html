@@ -7,38 +7,49 @@
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <link rel="icon" href="data:,">
-<title>Earth to Eat · Co-op · Кооператив</title>
+<title>Earth to Eat</title>
 <style>
 *{box-sizing:border-box}
-[hidden],html[lang=en] main [lang=ru],html[lang=ru] main [lang=en]{display:none!important}
+[hidden],#invite[hidden]+#download p{display:none!important}
 body{margin:0;min-height:100vh;min-height:100svh;color:#282535;background:radial-gradient(ellipse at top,#ffefce,transparent 65%),#fff9f0;font:1rem/1.45 system-ui,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;max-width:48rem;margin:auto;padding:.7rem 1.2rem}
-strong{font-size:1.25rem;letter-spacing:-.045em}
+header{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;justify-content:space-between;max-width:48rem;margin:auto;padding:.7rem 1.2rem}
+strong{font-size:1.25rem;letter-spacing:-.045em;white-space:nowrap}
 strong:before{content:"";display:inline-block;width:.72em;height:.72em;border-radius:50%;background:#ef423c;margin-right:.4em}
-button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+select,button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
 button{border:0;background:transparent}
-button:focus-visible,a:focus-visible{outline:3px solid #0c5797;outline-offset:4px}
-#language{font-size:.94rem;font-weight:650;min-height:44px;text-decoration:underline;text-underline-offset:.23em}
+button:focus-visible,a:focus-visible,#picker:focus-within{outline:3px solid #0c5797;outline-offset:4px}
+#picker{display:flex;align-items:center;gap:.32rem;position:relative;font-size:.94rem;font-weight:650;min-height:44px;border-radius:.85rem}
+#picker svg,.action svg,#store svg{width:1.2rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#picker svg:first-child{stroke-width:1.65}
+#picker select{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:1rem}
 main{max-width:26.5rem;margin:auto;padding:clamp(.1rem,4vh,2rem) 1.25rem 1.25rem;text-align:center;overflow-wrap:anywhere}
-.art{display:block;width:100%;height:clamp(6rem,26vh,14rem);margin:0 auto .75rem}
-h1{font-size:clamp(1.75rem,7.5vw,2.25rem);line-height:1.1;letter-spacing:-.04em;margin:0 0 .75rem;text-wrap:balance}
-p{margin:.5rem auto 1.5rem;text-wrap:pretty}
+.art{display:block;width:100%;height:clamp(6rem,25vh,14rem);margin:0 auto 1rem}
+h1{font-size:clamp(1.75rem,7.5vw,2.25rem);line-height:1.15;letter-spacing:-.04em;margin:0 0 1.35rem;text-wrap:balance}
+p{margin:.7rem auto 0;text-wrap:pretty}
 .action{display:flex;justify-content:center;align-items:center;gap:.6rem;width:100%;min-height:3.35rem;padding:.75rem;border-radius:1rem;font-weight:700;text-decoration:none}
-.action svg{width:1.2rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #open{background:#00695d;color:white;box-shadow:0 4px #034b45;font-size:1.125rem;margin-bottom:1rem}
 #open:active{transform:translateY(3px);box-shadow:0 1px #034b45}
 #copy{color:#005b51;border:1.5px solid #9cb5a7;background:#ffffff75}
-#copy:active{background:#dcefe8}
-#feedback{color:#005b51;font-weight:650;font-size:.94rem;min-height:1.6rem;padding-top:.4rem}
-.help{font-size:.94rem;color:#535063;margin:.45rem auto 0}
-@media(max-height:620px){header{padding-block:.2rem}main{padding-top:0}.art{height:21vh}p{margin-bottom:1rem}}
-@media(max-height:460px) and (orientation:landscape){.art{display:none}main{padding-top:0}p{margin-bottom:1rem}}
+#copy:active,#copy.done{background:#dcefe8}
+.help{font-size:.94rem;color:#535063}
+#download{margin-top:1.35rem;padding-top:.8rem;border-top:1px solid #e6d7c1}
+#store{display:inline-flex;gap:.35rem;align-items:center;justify-content:center;min-height:44px;font-weight:700;text-underline-offset:.2em}
+#store svg{width:1rem}
+#download p{margin:0}
+@media(max-width:360px){header{padding-inline:.85rem}strong{font-size:1.08rem}#picker{font-size:.875rem}}
+@media(max-height:650px){header{padding-block:.2rem}main{padding-top:0}.art{height:19vh;margin-bottom:.6rem}h1{margin-bottom:1rem}#download{margin-top:1rem;padding-top:.45rem}}
+@media(max-height:460px) and (orientation:landscape){.art{display:none}main{max-width:36rem}h1{font-size:1.55rem}#actions{display:flex;gap:.8rem}#open{margin-bottom:4px}#download{margin-top:.6rem;padding-top:.2rem}}
 </style>
 </head>
 <body>
 <header>
   <strong>Earth to Eat</strong>
-  <button type="button" id="language" hidden></button>
+  <label id="picker" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12H22"/></svg>
+    <span id="selected" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>
+    <select id="language" autocomplete="off" aria-label="Language"></select>
+  </label>
 </header>
 <main>
   <svg class="art" viewBox="0 0 276 192" aria-hidden="true">
@@ -80,65 +91,221 @@ p{margin:.5rem auto 1.5rem;text-wrap:pretty}
     <path fill="#ff9b1f" d="M29 46L32 59 42 62 32 65 29 77 26 65 15 62 26 59ZM213 110L216 121 226 124 216 127 213 138 210 127 200 124 210 121Z"/>
     <circle cx="62" cy="31" r="5" fill="#f64c46"/><circle cx="212" cy="79" r="4" fill="#f64c46"/>
   </svg>
-  <noscript>Enable JavaScript to open this invitation. Включите JavaScript, чтобы открыть приглашение.</noscript>
+  <noscript>Enable JavaScript to open this invitation.</noscript>
+  <section id="home" hidden><h1 data-label="title"></h1></section>
   <section id="invalid" hidden>
-    <h1><span lang="ru">Ссылка неполная или неверная</span><span lang="en">Invalid or incomplete link</span></h1>
-    <p><span lang="ru">Попросите создателя комнаты отправить приглашение ещё раз.</span><span lang="en">Ask the host to send the invitation again.</span></p>
+    <h1 data-label="invalid"></h1>
+    <p data-label="retry"></p>
   </section>
   <section id="invite" hidden>
-    <h1><span lang="ru">Сыграем вместе?</span><span lang="en">Ready to play together?</span></h1>
-    <p><span lang="ru">Для входа в комнату нужна тестовая версия <b>Earth to Eat · Coop Test</b> на Android.</span><span lang="en">To join this room, you need <b>Earth to Eat · Coop Test</b> on Android.</span></p>
-    <a id="open" class="action" rel="noreferrer">
-      <span lang="ru">Открыть игру</span><span lang="en">Open game</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg>
-    </a>
-    <button id="copy" class="action" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 15Q3 15 3 13V6Q3 3 6 3H13Q15 3 15 4"/></svg>
-      <span lang="ru">Скопировать приглашение</span><span lang="en">Copy invitation</span>
-    </button>
-    <div id="feedback" role="status">
-      <span id="copied" hidden><span lang="ru">Приглашение скопировано</span><span lang="en">Invitation copied</span></span>
-      <span id="failed" hidden><span lang="ru">Скопируйте ссылку из адресной строки.</span><span lang="en">Copy the link from the address bar.</span></span>
+    <h1 data-label="title"></h1>
+    <div id="actions">
+      <a id="open" class="action" rel="noreferrer">
+        <span data-label="open"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg>
+      </a>
+      <button id="copy" class="action" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 15Q3 15 3 13V6Q3 3 6 3H13Q15 3 15 4"/></svg>
+        <span aria-live="polite" data-label="copy"></span>
+      </button>
     </div>
-    <p class="help"><span lang="ru">Игра не открылась? Скопируйте ссылку. В Coop Test выберите «Вместе» → «Интернет» → «Вставить приглашение» → «Войти».</span><span lang="en">Game didn’t open? Copy the link. In Coop Test, choose Co-op → Internet → Paste invitation → Join.</span></p>
+    <p class="help" role="status" data-label="help"></p>
+  </section>
+  <section id="download">
+    <a id="store" href="https://play.google.com/store/apps/details?id=com.breckneck.earthtoeat" rel="noreferrer noopener" target="_blank">
+      <span data-label="store">Google Play</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H4V20H19V15M10 14L20 4M13 4H20V11"/></svg>
+    </a>
+    <p class="help" data-label="after"></p>
   </section>
 </main>
 <script>
+// Match the game’s language choices, including Brazilian Portuguese and Simplified Chinese.
+const words = {
+  en: {
+    name: 'English', language: 'Language', title: 'Ready to play together?',
+    open: 'Open game', copy: 'Copy invitation', copied: 'Invitation copied',
+    failed: 'Copy the link from the address bar.',
+    help: 'Game didn’t open? Copy the link and paste it in Co-op → Internet.',
+    store: 'Get it on Google Play',
+    after: 'You’ll need a version with online co-op. Open the invitation again after installing.',
+    invalid: 'Invalid or incomplete link', retry: 'Ask the host to send you a new invitation.'
+  },
+  es: {
+    name: 'Español', language: 'Idioma', title: '¿Jugamos juntos?',
+    open: 'Abrir el juego', copy: 'Copiar invitación', copied: 'Invitación copiada',
+    failed: 'Copia el enlace de la barra de direcciones.',
+    help: '¿No se abrió el juego? Copia el enlace y pégalo en «En equipo» → «Internet».',
+    store: 'Descargar en Google Play',
+    after: 'Necesitas una versión con modo cooperativo en línea. Tras instalarla, vuelve a abrir la invitación.',
+    invalid: 'Enlace incompleto o no válido', retry: 'Pide a quien creó la sala que te envíe otra invitación.'
+  },
+  'pt-BR': {
+    name: 'Português', language: 'Idioma', title: 'Vamos jogar juntos?',
+    open: 'Abrir o jogo', copy: 'Copiar convite', copied: 'Convite copiado',
+    failed: 'Copie o link da barra de endereço.',
+    help: 'O jogo não abriu? Copie o link e cole em «Em equipe» → «Internet».',
+    store: 'Baixar no Google Play',
+    after: 'Você precisa de uma versão com modo cooperativo online. Após a instalação, abra o convite de novo.',
+    invalid: 'Link inválido ou incompleto', retry: 'Peça a quem criou a sala para enviar outro convite.'
+  },
+  fr: {
+    name: 'Français', language: 'Langue', title: 'On joue ensemble ?',
+    open: 'Ouvrir le jeu', copy: 'Copier l’invitation', copied: 'Invitation copiée',
+    failed: 'Copie le lien dans la barre d’adresse.',
+    help: 'Le jeu ne s’ouvre pas ? Copie le lien et colle-le dans « En équipe » → « Internet ».',
+    store: 'Télécharger sur Google Play',
+    after: 'Il te faut une version avec un mode coopératif en ligne. Après l’installation, rouvre l’invitation.',
+    invalid: 'Lien invalide ou incomplet', retry: 'Demande à l’hôte de te renvoyer une invitation.'
+  },
+  de: {
+    name: 'Deutsch', language: 'Sprache', title: 'Spielst du mit?',
+    open: 'Spiel öffnen', copy: 'Einladung kopieren', copied: 'Einladung kopiert',
+    failed: 'Kopiere den Link aus der Adressleiste.',
+    help: 'Das Spiel öffnet sich nicht? Kopiere den Link und füge ihn unter Koop → Internet ein.',
+    store: 'Bei Google Play herunterladen',
+    after: 'Du brauchst eine Version mit Online-Koop. Öffne die Einladung nach der Installation erneut.',
+    invalid: 'Ungültiger oder unvollständiger Link', retry: 'Bitte den Gastgeber um eine neue Einladung.'
+  },
+  it: {
+    name: 'Italiano', language: 'Lingua', title: 'Giochiamo insieme?',
+    open: 'Apri il gioco', copy: 'Copia invito', copied: 'Invito copiato',
+    failed: 'Copia il link dalla barra degli indirizzi.',
+    help: 'Il gioco non si apre? Copia il link e incollalo in «In squadra» → «Internet».',
+    store: 'Scarica su Google Play',
+    after: 'Serve una versione con modalità cooperativa online. Dopo averla installata, riapri l’invito.',
+    invalid: 'Link non valido o incompleto', retry: 'Chiedi a chi ha creato la stanza di inviarti un altro invito.'
+  },
+  pl: {
+    name: 'Polski', language: 'Język', title: 'Zagramy razem?',
+    open: 'Otwórz grę', copy: 'Skopiuj zaproszenie', copied: 'Skopiowano zaproszenie',
+    failed: 'Skopiuj link z paska adresu.',
+    help: 'Gra się nie otwiera? Skopiuj link i wklej go w menu Razem → Internet.',
+    store: 'Pobierz z Google Play',
+    after: 'Potrzebujesz wersji z trybem współpracy online. Po instalacji ponownie otwórz zaproszenie.',
+    invalid: 'Błędny lub niepełny link', retry: 'Poproś gospodarza o ponowne wysłanie zaproszenia.'
+  },
+  ru: {
+    name: 'Русский', language: 'Язык', title: 'Сыграем вместе?',
+    open: 'Открыть игру', copy: 'Скопировать приглашение', copied: 'Приглашение скопировано',
+    failed: 'Скопируй ссылку из адресной строки.',
+    help: 'Игра не открылась? Скопируй ссылку и вставь её в разделе «Вместе» → «Интернет».',
+    store: 'Скачать в Google Play',
+    after: 'Нужна версия с игрой по интернету. После установки снова открой приглашение.',
+    invalid: 'Ссылка неполная или неверная', retry: 'Попроси создателя комнаты отправить приглашение ещё раз.'
+  },
+  ja: {
+    name: '日本語', language: '言語', title: '一緒に遊ぼう！',
+    open: 'ゲームを開く', copy: '招待をコピー', copied: '招待をコピーしました',
+    failed: 'アドレスバーからリンクをコピーしてください。',
+    help: '起動しない場合はリンクをコピーして「協力」→「インターネット」で貼り付けてください。',
+    store: 'Google Play でダウンロード',
+    after: 'オンライン協力プレイに対応したバージョンが必要です。インストール後に招待を開き直してください。',
+    invalid: '招待リンクが無効です', retry: 'ホストに招待をもう一度送ってもらってください。'
+  },
+  ko: {
+    name: '한국어', language: '언어', title: '같이 플레이할까요?',
+    open: '게임 열기', copy: '초대 복사', copied: '초대를 복사했어요',
+    failed: '주소 표시줄에서 링크를 복사하세요.',
+    help: '게임이 열리지 않나요? 링크를 복사한 뒤 협동 → 인터넷에서 붙여넣으세요.',
+    store: 'Google Play에서 다운로드',
+    after: '온라인 협동 플레이를 지원하는 버전이 필요해요. 설치 후 초대를 다시 열어 주세요.',
+    invalid: '초대 링크가 올바르지 않아요', retry: '방장에게 초대를 다시 보내 달라고 요청하세요.'
+  },
+  'zh-Hans': {
+    name: '简体中文', language: '语言', title: '一起玩吧！',
+    open: '打开游戏', copy: '复制邀请', copied: '已复制邀请',
+    failed: '请从地址栏复制链接。',
+    help: '无法打开游戏？请复制链接，然后在游戏的“合作”→“互联网”中粘贴。',
+    store: '在 Google Play 下载',
+    after: '需要支持在线合作的游戏版本。安装后，请再次打开邀请。',
+    invalid: '链接无效或不完整', retry: '请让房主重新发送邀请。'
+  }
+};
+
 const root = document.documentElement;
 const byId = id => document.getElementById(id);
 const language = byId('language');
-function localize(lang) {
-  root.lang = lang;
-  language.lang = lang === 'ru' ? 'en' : 'ru';
-  language.textContent = lang === 'ru' ? 'English' : 'Русский';
+const copy = byId('copy');
+const labels = document.querySelectorAll('[data-label]');
+const copyText = copy.querySelector('[data-label]');
+const hint = byId('invite').querySelector('p');
+let feedbackTimer;
+let manual = false;
+for (const code of Object.keys(words)) {
+  const option = new Option(words[code].name, code);
+  option.lang = code;
+  language.add(option);
 }
-localize(/^ru\b/i.test(navigator.language) ? 'ru' : 'en');
-language.hidden = false;
-language.onclick = () => localize(language.lang);
+function preferredLanguage() {
+  const scripts = {ru: 'cyrl', ko: 'kore', ja: 'jpan', zh: 'hans'};
+  const tags = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  for (const tag of tags) {
+    const match = /^([a-z]{2})(?:-([a-z]{4}))?(?:-([a-z]{2}|[0-9]{3}))?(?:-|$)/.exec(
+      String(tag).toLowerCase().replace(/_/g, '-'));
+    if (!match) continue;
+    const [, lang, script, region] = match;
+    if (script && script !== (scripts[lang] || 'latn')) continue;
+    if (lang === 'zh' && !script && ['tw','mo','hk'].includes(region)) continue;
+    const code = lang === 'zh' ? 'zh-Hans' : lang === 'pt' ? 'pt-BR' : lang;
+    if (words[code]) return code;
+  }
+  return 'en';
+}
+function clearFeedback() {
+  clearTimeout(feedbackTimer);
+  copy.classList.remove('done');
+  copyText.textContent = words[root.lang].copy;
+  hint.textContent = words[root.lang].help;
+}
+function localize(code) {
+  const t = words[code];
+  root.lang = language.value = code;
+  document.title = 'Earth to Eat · ' + t.title;
+  language.setAttribute('aria-label', t.language);
+  byId('selected').textContent = t.name;
+  for (const el of labels) el.textContent = t[el.dataset.label];
+  clearFeedback();
+}
+localize(preferredLanguage());
+byId('picker').hidden = false;
+language.onchange = () => {
+  manual = true;
+  localize(language.value);
+};
+addEventListener('languagechange', () => {
+  if (!manual) localize(preferredLanguage());
+});
 
-// Match the original, case-sensitive fragment. Never turn the invitation into a request parameter.
-const prefix = 'https://pavkabrika.github.io/earthtoeat/join/#';
+// Match the exact invitation route. Never pass its fragment to the store.
+function invitation() {
+  const {protocol, origin, pathname, hash, href} = location;
+  if (protocol !== 'https:' || (pathname !== '/' && pathname !== '/earthtoeat/join/')) return null;
+  if (href !== origin + pathname + hash) return null;
+  const id = hash.slice(1);
+  return /^[A-Za-z0-9_-]{16,64}$/.test(id) ? id : null;
+}
 function refresh() {
-  const url = location.href;
-  const id = url.slice(prefix.length);
-  const valid = url.startsWith(prefix) && /^[A-Za-z0-9_-]{16,64}$/.test(id);
-  byId('invite').hidden = !valid;
-  byId('invalid').hidden = valid;
-  byId('copied').hidden = byId('failed').hidden = true;
+  const id = invitation();
+  byId('invite').hidden = !id;
+  const home = location.href === location.origin + '/';
+  byId('home').hidden = !home;
+  byId('invalid').hidden = !!id || home;
+  clearFeedback();
   const open = byId('open');
   open.removeAttribute('href');
-  if (!valid) return;
+  if (!id) return;
 
   const path = 'join/1/' + id;
   const chrome = /Android/.test(navigator.userAgent) && /Chrome\//.test(navigator.userAgent);
   open.href = chrome
-    ? 'intent://' + path + '#Intent;scheme=earthtoeat;package=local.pavel.earthtoeat.cooptest;S.browser_fallback_url=' + encodeURIComponent(url) + ';end'
+    ? 'intent://' + path + '#Intent;scheme=earthtoeat;package=local.pavel.earthtoeat.cooptest;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end'
     : 'earthtoeat://' + path;
 }
-
-byId('copy').onclick = async () => {
-  const url = location.href;
-  if (byId('invite').hidden) return;
+copy.onclick = async () => {
+  if (!invitation()) return;
+  const original = location.href;
+  const url = 'https://earthtoeat.web.app/' + location.hash;
   let copied = false;
   try {
     await navigator.clipboard.writeText(url);
@@ -155,10 +322,15 @@ byId('copy').onclick = async () => {
     try { document.execCommand('copy'); } catch {}
     document.removeEventListener('copy', write);
   }
-  if (location.href === url) {
-    byId('copied').hidden = !copied;
-    byId('failed').hidden = copied;
+  if (location.href !== original) return;
+  clearFeedback();
+  if (copied) {
+    copy.classList.add('done');
+    copyText.textContent = words[root.lang].copied;
+  } else {
+    hint.textContent = words[root.lang].failed;
   }
+  feedbackTimer = setTimeout(clearFeedback, 3500);
 };
 addEventListener('hashchange', refresh);
 addEventListener('pageshow', refresh);
